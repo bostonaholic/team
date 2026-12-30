@@ -1,6 +1,6 @@
 ---
 name: team-pr
-description: 'Use for opening PRs only on explicit request. Never infer from passed verification. Commits, updates an existing changelog, pushes, and opens a draft PR per repo.'
+description: 'Use for opening PRs only on explicit request. Never infer from passed verification. Commits, updates an existing changelog, pushes, and opens a PR ready for review per repo.'
 effort: medium
 argument-hint: "[docs/plans/<id>/]"
 ---
@@ -22,8 +22,8 @@ Two modes:
 Each is detailed in [Execution](references/02-execution.md) at the step named.
 
 1. **Update an existing CHANGELOG.md** under `## [Unreleased]` after step 3 binds the review and security statuses, and commit before opening any PR; never create one (step 6).
-2. **Open a draft PR automatically — do not stop to ask** (step 7), then report the PR and how to mark it ready for review.
-3. Multi-repo: one draft PR per repo with commits, then a refresh of each with the companion PR links (step 8). [Tracking rules](references/tracking.md) own the in-review transition and the home-only closing rule.
+2. Open the PR ready for review without asking (step 7). Report the PR URL.
+3. Multi-repo: one PR per repo with commits, then a refresh of each with the companion PR links (step 8). [Tracking rules](references/tracking.md) own the in-review transition and the home-only closing rule.
 4. After each later push to an open PR, run the step order again and refresh each PR's body (step 10).
 5. **A branch that impacts a UI always carries screenshots** (step 4).
 6. **Deferred findings and cross-model dispositions are comments on the home PR, never the body**: run [review comments](references/07-review-comments.md) after open and after each refresh; a refresh posts only missing comments.

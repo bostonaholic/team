@@ -60,7 +60,7 @@ Accepted limits: Team never edits or deletes a posted comment, so findings or bl
 
 ### Failure rules
 
-The comment step never blocks the PR. Every branch ends with an open draft PR and a report, per [focused work rules](../../team/principles/focused-work.md).
+The comment step never blocks the PR. Every branch ends with an open PR and a report, per [focused work rules](../../team/principles/focused-work.md).
 
 - `gh pr view` fails: post nothing; report the `gh` error.
 - The script exits 2 (invalid input): post nothing, report its stderr line, and continue the PR flow.

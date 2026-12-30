@@ -68,9 +68,9 @@ label taxonomy.
 
 ## Opening and landing a pull request
 
-- Open a PR against `main`. A drafted PR carries **no version**: no bump commit,
-  no `vX.Y.Z` title, no released changelog section. It accumulates
-  `## [Unreleased]` bullets.
+- Open a PR against `main` ready for review. The PR carries **no version**
+  until land time. Leave version strings unchanged, omit the version prefix
+  from the title and add changelog bullets under `## [Unreleased]` only.
 - Landing is two steps (see [Versioning](docs/versioning.md)):
   1. **`version-bump`** (project-local, `.claude/skills/version-bump/`) assigns the next version against current `main`, cuts the
      `[Unreleased]` changelog into a dated section, and commits `chore(version)`.

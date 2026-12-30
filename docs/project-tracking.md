@@ -176,7 +176,7 @@ of the work.
 | **Bugs** | A **Backlog for `bug`-labeled issues only**. It is a convenience view that makes open bugs easy to spot. The card is captured, not started, and not committed to. This is not a separate stage in the flow. | Someone captures a `bug` issue. Use this column instead of **Backlog**, so the card shows in the bugs view. Bugs move **directly into In progress** from here; promotion to **Ready** is the non-bug lane's step. |
 | **Ready** | Shaped and ready for someone to pick up. It has enough detail to start. **WIP-limited to 5.** | The work is well-understood and prioritized, and Ready has an open slot (see the WIP limit below). |
 | **In progress** | Someone is working on it now. | You start work. You open a worktree, run `/team`, or begin to code. |
-| **In review** | Implementation is complete. A PR is ready and under review. | Someone **marks the card's pull request ready for review**. That is the trigger: a card sits in **In progress** for as long as its PR is a draft. |
+| **In review** | Implementation is complete. A PR is ready and under review. | The PR opens ready for review or becomes ready later. |
 | **Done** | Merged and complete. An issue closed without a merged PR also lands here, through the issue-close automation. | The PR is merged, or the issue is closed without one (the issue-close automation moves the card). |
 
 > **The Bugs column.** `Bugs` is an entry bucket, not a stage. It holds the same
@@ -200,10 +200,9 @@ of the work.
 
 **Move the card as the work moves.** Pull a card into **In progress** when you
 start, not after. Pull it from `Ready` for non-bug work, or from `Bugs` for bug
-work. When someone marks the PR ready for review, move the card to
-**In review** — a review-ready PR is what moves the card, so a card sits in
-**In progress** for as long as its PR is a draft. When the PR merges, move the
-card to **Done**.
+work. Move the card to **In review** when the PR opens ready for review.
+If the user explicitly requested a draft, keep the card **In progress** until
+the PR is marked ready for review. When the PR merges, move the card to **Done**.
 
 The simplest way is to drag the card on the board UI. From the CLI, two small
 helper scripts in `.claude/scripts/` compose over a pipe. One resolves an issue
@@ -271,15 +270,10 @@ like this:
   closing-line string, and the PR phase passes it with the PR's facts.
   In a multi-repo run, only the home repo's PR carries the closing keyword.
   Companion PRs carry a non-closing qualified reference, either
-  `owner/repo#<N>` or the issue URL. The pipeline opens the PR as a **draft**.
-  A draft is not under review, so **the card stays in In progress**. The
-  generic contract in those skills forbids the in-review move while the PR is a
-  draft.
-- **Marking the PR ready for review** → the card moves to **In review**. The
-  human marks the PR ready. The generic, best-effort "move to in-review" that
-  the PR-phase skills define fires at this moment, never when someone opens the
-  draft. **This repo's concrete binding** is the same board scripts. For an
-  issue number `<N>`:
+  `owner/repo#<N>` or the issue URL. Team opens each PR ready for review.
+  Move the card to **In review** when the home PR opens ready for review.
+  If the home PR is a draft, keep the card **In progress** until it is
+  ready for review. For issue number `<N>`, run the same board scripts.
   ```sh
   .claude/scripts/project-item-id.sh <N> | .claude/scripts/project-set-status.sh "In review"
   ```

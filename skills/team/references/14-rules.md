@@ -24,7 +24,7 @@ Resolve these links from this file's directory. If a read fails, stop and report
 - Advance phases within the same turn. IMPLEMENT → CODE REVIEW, CODE REVIEW →
   SECURITY REVIEW, SECURITY REVIEW → PR, and the SECURITY REVIEW → CODE REVIEW
   move back are not stopping points; a turn ending with review verdicts but
-  no draft PR URL is a defect.
+  no PR URL is a defect.
 - The research-isolation invariant (Setup) is non-negotiable. If a
   researcher's context contains the user's original description, stop and
   report the defect.

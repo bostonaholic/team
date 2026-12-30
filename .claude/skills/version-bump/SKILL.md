@@ -1,6 +1,6 @@
 ---
 name: version-bump
-description: 'Use for version bumps on explicit request or as the pre-merge step of a PR land. Never infer from finished, reviewed, green, or draft-ready work. Assigns SemVer.'
+description: 'Use for version bumps on explicit request or as the pre-merge step of a PR land. Never infer from finished, reviewed, or green work. Assigns SemVer.'
 ---
 
 # Version Bump — version a project at land time
@@ -27,7 +27,7 @@ guard then denies the merge.
 **Never infer land intent.** None of the following is a cue to bump:
 
 - The work is finished, the review passed, or CI is green.
-- A draft PR is about to be opened, or was just opened. A drafted PR carries
+- A PR is about to be opened or just opened. An open PR carries
   **no** version: the bullet goes under `## [Unreleased]` and nothing else moves.
 - The invariant script exited 1. That exit states a precondition for *merging*,
   expected for a runtime PR's whole review lifetime, never a request to bump now.

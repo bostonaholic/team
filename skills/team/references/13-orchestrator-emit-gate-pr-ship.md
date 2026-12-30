@@ -10,17 +10,16 @@ carry PASS and are current:
 2. **Never version here.** Touch no version string, cut no dated changelog
    section, and put no version in the PR title. A reported owed bump is a
    *merge* precondition, not a cue to bump.
-3. **Open a draft PR automatically; do not ask.** Call the Skill tool with
-   `team-pr`, which opens **one draft PR per repo with commits ahead**.
-4. **Ticket — link now, in-review when ready.** If `1-task.md` has `ticketId`
+3. Call the Skill tool with `team-pr` to open one PR ready for review per
+   repo with commits ahead. Do not stop to ask.
+4. **Link the ticket on PR open.** If `1-task.md` has `ticketId`
    set, apply the ticket-lifecycle rules in
    [tracking rules](../../team-pr/references/tracking.md). `team-pr` passes
    the closing line: in multi-repo mode only the home repo's PR carries the
    closing keyword, and companions get a non-closing qualified reference.
-   Keep the ticket in-progress while the PR is a draft and move it to
-   in-review only once the PR is marked ready. Never close it by hand.
-   Best-effort; never block the pipeline.
-5. Report the draft PR URL, the `ticketId`, and the absolute worktree-rooted
+   Move the ticket to in-review when the home PR opens ready for review.
+   Never close it by hand or block the pipeline on a tracker update.
+5. Report the PR URL, the `ticketId`, and the absolute worktree-rooted
    `docs/plans/<id>/` path. Mark all TodoWrite items complete.
 6. **Leave the worktree(s) in place.** Clean up a worktree only after its PR
    merges or on explicit user request, following "Ship (teardown)" in the

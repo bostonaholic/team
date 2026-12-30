@@ -29,7 +29,7 @@ Team does not own these:
 
 - How a PR body is laid out, how a commit message is written, how a changelog bullet reads, or how screenshots are uploaded.
 
-When Team reaches a step such as "open a draft PR" or "update the changelog", it states the step and passes the facts. The host loads whatever skills match that step. A user with no such skills still gets a PR. A user with skills for PR bodies, commits, and changelogs gets their rules applied, and changes those rules without a Team release.
+When Team reaches a step such as "open a PR ready for review" or "update the changelog", it states the step and passes the facts. The host loads whatever skills match that step. A user with no such skills still gets a PR. A user with skills for PR bodies, commits, and changelogs gets their rules applied, and changes those rules without a Team release.
 
 This split is the reason Team names no outside skill. A process that names a content skill has to change when that skill changes, and two repositories end up holding the same rule. Team states what must happen; the composed skills decide how the result reads.
 

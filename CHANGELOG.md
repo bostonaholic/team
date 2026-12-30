@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Team opens pull requests ready for review by default and moves the linked ticket to In review when the home PR is ready. [#581](https://github.com/bostonaholic/team/issues/581)
+
 ## [0.193.0] - 2026-11-21
 
 ### Changed

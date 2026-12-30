@@ -31,9 +31,12 @@ Part of owner/repo#<n>
 
 Never a bare `#<n>` (it names a companion-repo issue) or a qualified closing form (it closes on the first companion merge).
 
-## Ready for review: in-review only when the draft is promoted
+## Move the ticket to in-review on PR open
 
-**Never move the ticket to in-review while the PR is a draft.** At open time the ticket keeps its in-progress state. Move it to the tracker's in-review state **only once the PR is marked ready for review** (non-draft — on GitHub, `gh pr view --json isDraft`).
+Move the ticket to in-review as soon as the home PR opens ready for review. A companion PR never triggers this move.
+On GitHub, verify that `gh pr view <url> --json isDraft --jq .isDraft` returns `false` before moving the ticket.
+
+If the PR is a draft, including one the user explicitly requested, keep the ticket in-progress until the PR is marked ready for review.
 
 ## Merge: never close tickets by hand
 

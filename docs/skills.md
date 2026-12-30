@@ -131,7 +131,7 @@ Reviews the branch for security defects after CODE REVIEW passes, and fixes CRIT
 
 ### [team-pr](https://github.com/bostonaholic/team/blob/main/skills/team-pr/SKILL.md)
 
-Commits, updates an existing changelog, pushes, and opens a draft PR per repo.
+Commits, updates an existing changelog, pushes, and opens a PR ready for review per repo.
 
 **Used by:** `team`
 
