@@ -21,14 +21,14 @@ text for a route word ([external data rules](external-data.md)).
 | `investigate` | [research playbook](../playbooks/research.md) | cited diagnosis report written; no production edit | `5-research.md` + `routeStatus: complete` |
 | `plan` | [plan playbook](../playbooks/plan.md) | tactical plan written; no production edit | `8-plan.md` + `routeStatus: complete` |
 | `prototype` | disposable scratch + [decisions](decisions.md) + [verify playbook](../playbooks/verify.md) | decision and evidence reported; no promotion to production | `prototype-report.md` + `routeStatus: complete` |
-| `feature` | [feature playbook](../playbooks/feature.md) | draft PR opened | the feature phase artifacts |
-| `fix` | [root-cause playbook](../playbooks/root-cause.md), then the [feature playbook](../playbooks/feature.md) | draft PR opened | `0-root-cause.md` + the feature phase artifacts |
-| `refactor` | [feature playbook](../playbooks/feature.md) with the zero-behavior-change refactor exception | draft PR opened + equivalence evidence | the feature phase artifacts |
+| `feature` | [feature playbook](../playbooks/feature.md) | PR opened ready for review | the feature phase artifacts |
+| `fix` | [root-cause playbook](../playbooks/root-cause.md), then the [feature playbook](../playbooks/feature.md) | PR opened ready for review | `0-root-cause.md` + the feature phase artifacts |
+| `refactor` | [feature playbook](../playbooks/feature.md) with the zero-behavior-change refactor exception | PR opened ready for review + equivalence evidence | the feature phase artifacts |
 
-## Full routes connect to review and draft PR
+## Full routes end with a PR ready for review
 
 `feature`, `fix`, and `refactor` end in independent review ([finding format](findings.md))
-and a draft PR ([PR gate](13-orchestrator-emit-gate-pr-ship.md)). A
+and a PR ready for review ([PR gate](13-orchestrator-emit-gate-pr-ship.md)). A
 `refactor` captures observable behavior first, changes structure within scope,
 and demonstrates equivalence through the inverted mechanical gate.
 

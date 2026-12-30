@@ -1,6 +1,6 @@
 ---
 title: Versioning
-description: "Land-time versioning. A drafted PR carries no version. It accumulates changelog bullets under [Unreleased]. At land time the land command runs this repo's declared pre-merge step, the project-local version-bump skill, which assigns the version when required, cuts the changelog section, sets the title, and runs the consistency assertion. The land command then pushes, waits for CI, and squash-merges. CI publishes the release on merge when configured."
+description: "Land-time versioning. An open PR carries no version. It accumulates changelog bullets under [Unreleased]. At land time the land command runs this repo's declared pre-merge step, the project-local version-bump skill, which assigns the version when required, cuts the changelog section, sets the title, and runs the consistency assertion. The land command then pushes, waits for CI, and squash-merges. CI publishes the release on merge when configured."
 audience: [developer]
 nav_order: 6
 nav_label: versioning
@@ -12,7 +12,7 @@ nav_label: versioning
 > It describes the land-time versioning procedure used by projects that opt into
 > this release workflow.
 
-The project assigns the version at **land time**, not per PR. A drafted PR carries no
+The project assigns the version at **land time**, not per PR. An open PR carries no
 version, no `vX.Y.Z` title, and no released changelog section. It accumulates
 bullets under `[Unreleased]`. Landing a PR is **two steps**:
 
@@ -43,7 +43,7 @@ number is thus always free. The serialization *is* the collision defense.
 ### When "land time" is, exactly
 
 **The step immediately before the merge command** — not "when the work is
-done". Opening the draft PR, passing review, and going green are all *before*
+done". Opening the PR, passing review, and going green are all *before*
 land time. A runtime PR therefore sits unbumped for its entire review
 lifetime, on purpose, and `.claude/scripts/version-bump-required.sh` exits 1
 for all of it. The script is a **merge-precondition probe**, so that
@@ -255,7 +255,7 @@ script reads. Its tests use this override.
 `[Unreleased]` accumulates bullets while the PR is in flight. The dated section
 is cut only when the PR lands.
 
-- **While drafting** (`team-pr`): add this PR's user-facing bullets under
+- **When opening the PR** (`team-pr`): add this PR's user-facing bullets under
   `## [Unreleased]`. No dated
   section and no footer compare link, because the PR carries no version yet.
 - **At land time** (`version-bump`): *move* the `[Unreleased]` body into a new
@@ -275,7 +275,7 @@ notes.
 
 ## PR title
 
-A drafted PR uses a plain conventional title, `<type>: <subject>`, with no
+An open PR uses a plain conventional title, `<type>: <subject>`, with no
 version prefix. `version-bump` sets the `vX.Y.Z <type>: <subject>` title when it
 bumps at land time:
 
@@ -297,7 +297,7 @@ Every check lives at the cheapest layer that can catch it:
 | Check | Layer | Where |
 |-------|-------|-------|
 | Runtime-vs-dev bump invariant. A runtime diff must bump. A dev-only diff must not. The measure is relative to the fork point. | Pre-merge dev hook | `.claude/scripts/version-bump-required.sh`, `.claude/hooks/pre-merge-guard.mjs` |
-| Six version strings agree, on strict semver, and the host manifests agree on the plugin and marketplace names. This holds on every commit, drafted or landed. | Land-time assertion (`version-bump`) | `.claude/scripts/check-version-consistency.sh` |
+| Six version strings agree, on strict semver, and the host manifests agree on the plugin and marketplace names. This holds on every commit, before and after merge. | Land-time assertion (`version-bump`) | `.claude/scripts/check-version-consistency.sh` |
 | Released-section and footer-compare-link invariants hold for the assigned version. It runs after the changelog cut and before the commit. | Land-time assertion (`version-bump`) | `.claude/skills/version-bump/SKILL.md` |
 | Title prefix matches the version. It applies only when the branch bumped the version forward of its fork point, after `version-bump` bumps. It no-ops otherwise. | CI (needs PR context) | `.github/workflows/pr-title-sync.yml` |
 | Tag + GitHub release on merge | CI (needs write perms) | `.github/workflows/release-on-merge.yml` |

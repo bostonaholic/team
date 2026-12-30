@@ -20,9 +20,9 @@
    - From step 2: `ahead=0` with `dirty=0`, or with `dirty` above 0 and `git status` showing nothing worth shipping: report "Nothing to ship." and stop.
    - No review record applies. Warn the user once that they take responsibility for correctness.
 6. **Update an existing CHANGELOG.md** under `## [Unreleased]` before committing, per [Changelog Update](05-changelog-update.md); never create one. In multi-repo mode, per repo with only that repo's entries.
-7. **Open a draft PR automatically — do not stop to ask.** Uncommitted final changes (typically `CHANGELOG.md`) land as one trailing ship commit before Open. With no uncommitted change, make no ship commit. Dispatch Open per repo. Open always pushes the branch first. It then opens a draft PR from that repo's inputs file, or, given a PR URL, refreshes that PR's body. Multi-repo mode opens **one draft PR per repo with commits**.
+7. **Open the PR ready for review without asking.** Uncommitted final changes (typically `CHANGELOG.md`) land as one trailing ship commit before Open. With no uncommitted change, make no ship commit. Dispatch Open once per repo with commits. Open pushes the branch first, then creates the PR from that repo's inputs file. Given a PR URL, refresh only that PR's body and preserve its review state.
 8. In multi-repo mode, after every Open returns, write `## Companion PRs` into each inputs file, then dispatch Open again per repo with that repo's PR URL to refresh its body, so each PR links the others. A step 10 refresh writes it before Open instead.
-9. **Tracking ticket — link now, in-review when ready.** If `ticketId` is non-null, apply [tracking rules](tracking.md). The main session writes the closing line string they give under `## Closing line` in each inputs file.
+9. **Link the ticket and check the home PR's review state.** If `ticketId` is non-null, apply [tracking rules](tracking.md). The main session writes the closing line string they give under `## Closing line` in each inputs file.
 10. **After each later push to an open PR, refresh its description.** A later push comes after the PR exists and adds, removes, or changes commits (review feedback, fixups, rebases). Open's own pushes start no refresh, in the first run or in a refresh, and they carry every ship commit (step 7). Run the order in `## Step dispatch` again from step 1 as a refresh, in either mode. A refresh follows these rules:
    - Changelog adds no bullet for a change `## [Unreleased]` already lists ([Changelog Update](05-changelog-update.md)). A refresh with no new change makes no ship commit (step 7).
    - Screenshots captures again only when the pushed commits change the interface (step 4).
@@ -40,7 +40,7 @@ Read [step delegation](../../team/references/step-delegation.md) before the firs
 | Inputs | [Input](01-input.md); `1-task.md`, `6-design.md`, and the bound review and security record paths and statuses in resume mode; skip `CHANGELOG.md`, which Changelog owns | writes only `<scratch>/pr-inputs-<repo-slug>.md`, and rewrites every heading in it from this run's facts except `## Closing line`, `## Capture gap`, `## Changelog`, and `## Companion PRs`, which it leaves as it finds them | the inputs file path |
 | Screenshots | step 4 above; the [ux reviewer brief](../../team/references/ux-reviewer.md); on a refresh, the pushed commit range | the capture directory, its manifest, and `entries.json` | UI-impact decision, then the script's printed JSON, `unchanged`, or the skip reason |
 | Changelog | [Changelog Update](05-changelog-update.md); the [writing standards](../../team/references/writing.md) | `CHANGELOG.md` only; no commit | this branch's bullets under `## [Unreleased]`, both added and already listed, or the skip reason |
-| Open | the inputs path, plus the PR URL in the companion refresh and in every step 10 refresh; the [writing standards](../../team/references/writing.md); the [external data rules](../../team/references/external-data.md) | the push and the PR | the PR URL, the title, and `opened` or `refreshed` |
+| Open | the inputs path and the instruction to push and open the PR ready for review. For a companion or step 10 refresh, supply the PR URL and update only its body after pushing. Apply the [writing standards](../../team/references/writing.md) and the [external data rules](../../team/references/external-data.md) | the push and the PR | the PR URL, the title, and `opened` or `refreshed` |
 | Upload | the home PR URL, `entries.json`, and the companion PR URLs from Open's returns; [Screenshot Upload](04-screenshot-upload.md) | each PR's screenshots | each PR's outcome, and each failure with its reason |
 | Review comments | the PR URL; the bound review and security record paths and statuses; [Review Comments](07-review-comments.md) | PR comments only | posted, skipped, and failed comment counts |
 
@@ -58,6 +58,6 @@ Order, for every run:
 1. Inline: steps 1, 2, 3, and 5.
 2. Together: Inputs per repo, Screenshots once, Changelog per repo.
 3. Inline, after all return: `## Closing line`, `## Capture gap`, and `## Changelog` per repo, then the ship commit per repo that has uncommitted changes. On a step 10 refresh in multi-repo mode, write `## Companion PRs` here too, before the ship commit.
-4. Open per repo, in parallel.
+4. Open per repo, in parallel. Once the home PR exists, apply the ticket transition in step 9 inline.
 5. Multi-repo, except on a step 10 refresh: inline `## Companion PRs` per file, then Open in refresh mode per repo, with each URL from step 4's return.
 6. Together: Upload when `manifest-entries.mjs` exited 0 in this run, and Review comments on the home PR.

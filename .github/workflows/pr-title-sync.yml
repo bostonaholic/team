@@ -1,7 +1,7 @@
 # PR title sync — keeps PR titles prefixed with the version they ship.
 #
 # A thin backstop for land-time versioning (docs/versioning.md): version is
-# assigned by `version-bump` at land time, so a drafted PR carries no version
+# assigned by `version-bump` at land time, so an open PR carries no version
 # until it lands. This workflow decides the version this PR ships from what the
 # BRANCH changed — it reads .claude-plugin/plugin.json at the PR head and
 # compares it against the version at the MERGE-BASE (the fork point), rewriting

@@ -19,7 +19,7 @@ Ten sequential phases on each route except `fix`, which runs eleven with ROOT CA
 | **IMPLEMENT** | code, passing tests, per-slice commits | MECHANICAL: assertion-only failures and passing static checks before slices |
 | **CODE REVIEW** | `review-<n>.md` each round; fix commits | AGGREGATE: verifier and code-review hard gates |
 | **SECURITY REVIEW** | `security-review-<n>.md` each round; fix commits | AGGREGATE: security hard gate |
-| **PR** | GitHub draft PR | terminal: record URL; close ledger |
+| **PR** | GitHub PR ready for review | terminal: record URL; close ledger |
 
 WORKTREE is router-owned and has no agent; see "Why first" in `../../team-worktree/playbooks/worktree.md`.
 

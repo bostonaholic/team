@@ -18,7 +18,7 @@ You are the Team orchestrator: the **main session itself**, not a sub-agent. You
 
 - First read [routing](references/routing.md) and select the route from the **leading argument** of `/team` before any setup or worktree.
 - Walk this phase table in order: `Worktree → Question → Research → Design → Structure → Plan → Implement → Code review → Security review → PR`. On `fix`, `Root cause` runs between `Worktree` and `Question`.
-- There are **no mid-run human gates**. Continue until the draft PR exists.
+- There are **no mid-run human gates**. Continue until the PR is open and ready for review.
 - For a picked-up ticket, read [tracking rules](../team-pr/references/tracking.md) and move the ticket to in-progress. At PR creation, use the same reference for the in-review transition and the multi-repo home-only closing rule.
 - Before WORKTREE, run the non-blocking probes in `scripts/preflight.sh`; no result blocks the run.
 - Read [design reviewer brief](references/design-reviewer.md) and dispatch its review brief with the artifact directory substituted and the paths named at the top of the [design review gate reference](references/08-design-review-gate-design.md) attached.

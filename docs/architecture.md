@@ -75,8 +75,7 @@ the design's recorded assumptions, and the deferred findings in the
 does **not** contain the run's local side effects. The pipeline also
 assumes that repository content the researcher reads is trusted: a repo
 that accepts untrusted contributions feeds untrusted text into agent
-context. Merging remains human-only: nothing in the pipeline marks a PR
-ready for review or merges it.
+context. Team opens the PR ready for review. Only a human merges it.
 
 ## 2. Artifact layout & frontmatter
 
@@ -479,9 +478,9 @@ both PASS and current
 the security status from the newest `security-review-<n>.md`, before any
 edit, so its own changelog edit cannot make either record stale.
 Then it updates an existing CHANGELOG.md under `## [Unreleased]` and leaves an
-absent file absent. It pushes the branch and opens a draft PR automatically.
-The PR phase never waits for approval. Then
-surface the tracking ticket, if `1-task.md` carries `ticketId`. When the
+absent file absent. It pushes the branch and opens the PR ready for review
+without waiting for approval. If `1-task.md` carries `ticketId`, it moves the
+ticket to in-review when the home PR opens ready for review. When the
 branch impacts a UI, the PR phase attaches the captured screenshots to the PR.
 Team states these steps and passes the facts; it carries no rules for the
 PR body, commit messages, or changelog text. UI impact is decided from the full branch diff;
@@ -497,7 +496,8 @@ round's inline disposition block so every round appears exactly once.
 lines in `review-notes`. A stale or missing review or security record is
 disclosed, not refused. The worktree stays in place
 after the PR opens. Teardown is deferred until the PR merges or the user
-asks, so the branch remains available for iteration. The final report tells the user how to mark the PR ready for review and move its ticket.
+asks, so the branch remains available for iteration. The final report
+includes the PR URL and the tracking ticket, if any.
 
 ## 4. Agent roster
 
